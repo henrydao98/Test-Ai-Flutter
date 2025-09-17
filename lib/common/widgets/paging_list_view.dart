@@ -33,38 +33,44 @@ class CustomSliverListView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedSliverList<int, T>(
-      pagingController: controller,
-      itemExtent: itemExtent,
-      shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            Container(
-              color: loadingBackgroundColor ?? Colors.transparent,
-              height: 200,
-              child: Center(
-                child: Platform.isIOS
-                    ? const CupertinoActivityIndicator()
-                    : const CircularProgressIndicator(),
-              ),
+    return PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedSliverList<int, T>(
+          state: state,
+          fetchNextPage: fetchNextPage,
+          itemExtent: itemExtent,
+          shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                Container(
+                  color: loadingBackgroundColor ?? Colors.transparent,
+                  height: 200,
+                  child: Center(
+                    child: Platform.isIOS
+                        ? const CupertinoActivityIndicator()
+                        : const CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) => Column(
+              children: [
+                Text(controller.error.toString()),
+                ElevatedButton(
+                  onPressed: onRefresh ?? () => controller.refresh(),
+                  child: const Text('Tải lại trang'),
+                )
+              ],
             ),
-        firstPageErrorIndicatorBuilder: (_) => Column(
-          children: [
-            Text(controller.error),
-            ElevatedButton(
-              onPressed: onRefresh ?? () => controller.refresh(),
-              child: const Text('Tải lại trang'),
-            )
-          ],
-        ),
-        newPageProgressIndicatorBuilder: (_) => Center(
-          child: newPageProgressIndicatorBuilder ??
-              const CupertinoActivityIndicator(),
-        ),
-      ),
+            newPageProgressIndicatorBuilder: (_) => Center(
+              child: newPageProgressIndicatorBuilder ??
+                  const CupertinoActivityIndicator(),
+            ),
+          ),
+        );
+      }
     );
   }
 }
@@ -95,33 +101,39 @@ class CustomListView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedListView<int, T>(
-      scrollController: scrollController,
-      pagingController: controller,
-      shrinkWrap: shrinkWrap,
-      physics: physics,
-      padding: padding,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget,
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            const SizedBox(
-              height: 200,
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
+    return  PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedListView<int, T>(
+           state: state,
+          fetchNextPage: fetchNextPage,
+          scrollController: scrollController,
+          shrinkWrap: shrinkWrap,
+          physics: physics,
+          padding: padding,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget,
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                const SizedBox(
+                  height: 200,
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) => Column(
+              children: [
+                Text(controller.error.toString()),
+                ElevatedButton(
+                  onPressed: onRefresh ?? () => controller.refresh(),
+                  child: const Text('Click to reload'),
+                )
+              ],
             ),
-        firstPageErrorIndicatorBuilder: (_) => Column(
-          children: [
-            Text(controller.error),
-            ElevatedButton(
-              onPressed: onRefresh ?? () => controller.refresh(),
-              child: const Text('Click to reload'),
-            )
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }
@@ -152,35 +164,41 @@ class CustomSliverListViewSeparated<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedSliverList<int, T>.separated(
-      pagingController: controller,
-      itemExtent: itemExtent,
-      shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
-      separatorBuilder: separatorBuilder,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            Container(
-              color: loadingBackgroundColor ?? Colors.transparent,
-              height: 200,
-              child: Center(
-                child: Platform.isIOS
-                    ? const CupertinoActivityIndicator()
-                    : const CircularProgressIndicator(),
-              ),
+    return   PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedSliverList<int, T>.separated(
+          state: state,
+          fetchNextPage: fetchNextPage,
+          itemExtent: itemExtent,
+          shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
+          separatorBuilder: separatorBuilder,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                Container(
+                  color: loadingBackgroundColor ?? Colors.transparent,
+                  height: 200,
+                  child: Center(
+                    child: Platform.isIOS
+                        ? const CupertinoActivityIndicator()
+                        : const CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) => Column(
+              children: [
+                Text(controller.error.toString()),
+                ElevatedButton(
+                  onPressed: onRefresh ?? () => controller.refresh(),
+                  child: const Text('Click to reload'),
+                )
+              ],
             ),
-        firstPageErrorIndicatorBuilder: (_) => Column(
-          children: [
-            Text(controller.error),
-            ElevatedButton(
-              onPressed: onRefresh ?? () => controller.refresh(),
-              child: const Text('Click to reload'),
-            )
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }
@@ -219,66 +237,72 @@ class CustomListViewSeparated<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedListView<int, T>.separated(
-      scrollController: scrollController,
-      pagingController: controller,
-      shrinkWrap: shrinkWrap,
-      physics: physics,
-      padding: padding,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget,
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            const SizedBox(
-              height: 200,
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
+    return   PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedListView<int, T>.separated(
+          state: state,
+          fetchNextPage: fetchNextPage,
+          scrollController: scrollController,
+          shrinkWrap: shrinkWrap,
+          physics: physics,
+          padding: padding,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget,
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                const SizedBox(
+                  height: 200,
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) => firstPageErrorIndicator ?? Column(
+              children: [
+                Text(controller.error.toString()),
+                ElevatedButton(
+                  onPressed: onRefresh ?? () => controller.refresh(),
+                  child: const Text('Click to reload'),
+                )
+              ],
             ),
-        firstPageErrorIndicatorBuilder: (_) => firstPageErrorIndicator ?? Column(
-          children: [
-            Text(controller.error),
-            ElevatedButton(
-              onPressed: onRefresh ?? () => controller.refresh(),
-              child: const Text('Click to reload'),
-            )
-          ],
-        ),
-        newPageProgressIndicatorBuilder: (_) {
-          if (newPageProgressIndicatorBuilder != null) {
-            return newPageProgressIndicatorBuilder!;
-          } else {
-            return SizedBox(
-              height: 60.h,
-              child: const Center(
-                child: CupertinoActivityIndicator(),
-              ),
-            );
-          }
-        },
-        newPageErrorIndicatorBuilder: (_) => InkWell(
-          onTap: controller.retryLastFailedRequest,
-          child: newPageErrorIndicatorBuilder ??
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Text(
-                    'Bấm để tải lại',
-                    textAlign: TextAlign.center,
+            newPageProgressIndicatorBuilder: (_) {
+              if (newPageProgressIndicatorBuilder != null) {
+                return newPageProgressIndicatorBuilder!;
+              } else {
+                return SizedBox(
+                  height: 60.h,
+                  child: const Center(
+                    child: CupertinoActivityIndicator(),
                   ),
-                  SizedBox(
-                    height: 4,
+                );
+              }
+            },
+            newPageErrorIndicatorBuilder: (_) => InkWell(
+              onTap: controller.fetchNextPage,
+              child: newPageErrorIndicatorBuilder ??
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: const [
+                      Text(
+                        'Bấm để tải lại',
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(
+                        height: 4,
+                      ),
+                      Icon(
+                        Icons.refresh,
+                        size: 16,
+                      ),
+                    ],
                   ),
-                  Icon(
-                    Icons.refresh,
-                    size: 16,
-                  ),
-                ],
-              ),
-        ),
-      ),
-      separatorBuilder: separatorBuilder,
+            ),
+          ),
+          separatorBuilder: separatorBuilder,
+        );
+      }
     );
   }
 }
@@ -317,62 +341,68 @@ class CustomSliverGridView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedSliverGrid<int, T>(
-      pagingController: controller,
-      shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
-      showNewPageProgressIndicatorAsGridChild:
-      showNewPageProgressIndicatorAsGridChild ?? true,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        newPageProgressIndicatorBuilder: (_) => Center(
-          child: newPageProgressIndicatorBuilder ??
-              const CupertinoActivityIndicator(),
-        ),
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            Container(
-              color: loadingBackgroundColor ?? Colors.transparent,
-              height: 200,
-              child: Center(
-                child: Platform.isIOS
-                    ? const CupertinoActivityIndicator()
-                    : const CircularProgressIndicator(),
-              ),
+    return   PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedSliverGrid<int, T>(
+          state: state,
+          fetchNextPage: fetchNextPage,
+          shrinkWrapFirstPageIndicators: shrinkWrapFirstPageIndicators,
+          showNewPageProgressIndicatorAsGridChild:
+          showNewPageProgressIndicatorAsGridChild ?? true,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            newPageProgressIndicatorBuilder: (_) => Center(
+              child: newPageProgressIndicatorBuilder ??
+                  const CupertinoActivityIndicator(),
             ),
-        firstPageErrorIndicatorBuilder: (_) =>
-        firstPageErrorIndicatorBuilder ??
-            Column(
-              children: [
-                Text(controller.error),
-                ElevatedButton(
-                  onPressed: onRefresh ?? () => controller.refresh(),
-                  child: const Text('Tải lại trang'),
-                )
-              ],
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                Container(
+                  color: loadingBackgroundColor ?? Colors.transparent,
+                  height: 200,
+                  child: Center(
+                    child: Platform.isIOS
+                        ? const CupertinoActivityIndicator()
+                        : const CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) =>
+            firstPageErrorIndicatorBuilder ??
+                Column(
+                  children: [
+                    Text(controller.error.toString()),
+                    ElevatedButton(
+                      onPressed: onRefresh ?? () => controller.refresh(),
+                      child: const Text('Tải lại trang'),
+                    )
+                  ],
+                ),
+            newPageErrorIndicatorBuilder: (_) => InkWell(
+              onTap: controller.fetchNextPage,
+              child: newPageErrorIndicatorBuilder ??
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: const [
+                      Text(
+                        'Bấm để tải lại',
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(
+                        height: 4,
+                      ),
+                      Icon(
+                        Icons.refresh,
+                        size: 16,
+                      ),
+                    ],
+                  ),
             ),
-        newPageErrorIndicatorBuilder: (_) => InkWell(
-          onTap: controller.retryLastFailedRequest,
-          child: newPageErrorIndicatorBuilder ??
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Text(
-                    'Bấm để tải lại',
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(
-                    height: 4,
-                  ),
-                  Icon(
-                    Icons.refresh,
-                    size: 16,
-                  ),
-                ],
-              ),
-        ),
-      ),
-      gridDelegate: delegate,
+          ),
+          gridDelegate: delegate,
+        );
+      }
     );
   }
 }
@@ -403,33 +433,39 @@ class CustomGridView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PagedGridView<int, T>(
-      pagingController: controller,
-      builderDelegate: PagedChildBuilderDelegate<T>(
-        itemBuilder: builder,
-        noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
-        firstPageProgressIndicatorBuilder: (_) =>
-        firstPageProgressIndicator ??
-            Container(
-              color: loadingBackgroundColor ?? Colors.transparent,
-              height: 200,
-              child: Center(
-                child: Platform.isIOS
-                    ? const CupertinoActivityIndicator()
-                    : const CircularProgressIndicator(),
-              ),
+    return   PagingListener(
+      controller: controller,
+      builder: (context,state, fetchNextPage) {
+        return PagedGridView<int, T>(
+          state: state,
+          fetchNextPage: fetchNextPage,
+          builderDelegate: PagedChildBuilderDelegate<T>(
+            itemBuilder: builder,
+            noItemsFoundIndicatorBuilder: (_) => emptyWidget ?? const EmptyWidget(),
+            firstPageProgressIndicatorBuilder: (_) =>
+            firstPageProgressIndicator ??
+                Container(
+                  color: loadingBackgroundColor ?? Colors.transparent,
+                  height: 200,
+                  child: Center(
+                    child: Platform.isIOS
+                        ? const CupertinoActivityIndicator()
+                        : const CircularProgressIndicator(),
+                  ),
+                ),
+            firstPageErrorIndicatorBuilder: (_) => Column(
+              children: [
+                Text(controller.error.toString()),
+                ElevatedButton(
+                  onPressed: onRefresh ?? () => controller.refresh(),
+                  child: const Text('Tải lại trang'),
+                )
+              ],
             ),
-        firstPageErrorIndicatorBuilder: (_) => Column(
-          children: [
-            Text(controller.error),
-            ElevatedButton(
-              onPressed: onRefresh ?? () => controller.refresh(),
-              child: const Text('Tải lại trang'),
-            )
-          ],
-        ),
-      ),
-      gridDelegate: delegate,
+          ),
+          gridDelegate: delegate,
+        );
+      }
     );
   }
 }

@@ -12,7 +12,7 @@ class DioInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioError err, ErrorInterceptorHandler handler) {
+  void onError(DioException err, ErrorInterceptorHandler handler) {
     // ErrorHandling.withError(error: err);
     super.onError(err, handler);
   }

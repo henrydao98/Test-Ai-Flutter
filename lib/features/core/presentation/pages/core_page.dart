@@ -7,7 +7,12 @@ import 'package:go_router/go_router.dart';
 import '../../../../base/base_widget.dart';
 import '../../../../common/index.dart';
 import '../../../../routes/app_routes.dart';
-import '../../../example/presentation/pages/example_page.dart';
+import '../../../chefilm/presentation/pages/feeds_page.dart';
+import '../../../chefilm/presentation/pages/trending_page.dart';
+import '../../../chefilm/presentation/pages/suggest_movies_page.dart';
+import '../../../chefilm/presentation/pages/top_reviewers_page.dart';
+import '../../../chefilm/presentation/pages/theory_corner_page.dart';
+import '../../../chefilm/presentation/pages/home_page.dart';
 
 class CorePage extends StatefulWidget {
   const CorePage({Key? key}) : super(key: key);
@@ -36,9 +41,12 @@ class _Screens extends StatelessWidget {
     return IndexedStack(
       index: index,
       children: const [
-        ExamplePage(),
-        DummyScreen(),
-        DummyScreen(),
+        HomePage(),
+        FeedsPage(),
+        TrendingPage(),
+        SuggestMoviesPage(),
+        TopReviewersPage(),
+        TheoryCornerPage(),
       ],
     );
   }
@@ -61,19 +69,34 @@ class _XBottomNavigationBar extends StatelessWidget {
       selectedFontSize: 12,
       items: [
         _buildBottomNavItem(
-          label: 'Trò chuyện',
-          icon: Icon(Icons.add),
-          activeIcon: Icon(Icons.add),
+          label: 'Trang Chủ',
+          icon: const Icon(Icons.home_outlined),
+          activeIcon: const Icon(Icons.home),
         ),
         _buildBottomNavItem(
-          label: 'Trò chuyện',
-          icon: Icon(Icons.add),
-          activeIcon: Icon(Icons.add),
+          label: 'Feeds',
+          icon: const Icon(Icons.dynamic_feed_outlined),
+          activeIcon: const Icon(Icons.dynamic_feed),
         ),
         _buildBottomNavItem(
-          label: 'Trò chuyện',
-          icon: Icon(Icons.add),
-          activeIcon: Icon(Icons.add),
+          label: 'Trending',
+          icon: const Icon(Icons.trending_up_outlined),
+          activeIcon: const Icon(Icons.trending_up),
+        ),
+        _buildBottomNavItem(
+          label: 'Gợi Ý Phim',
+          icon: const Icon(Icons.movie_outlined),
+          activeIcon: const Icon(Icons.movie),
+        ),
+        _buildBottomNavItem(
+          label: 'Top Reviewers',
+          icon: const Icon(Icons.star_border),
+          activeIcon: const Icon(Icons.star),
+        ),
+        _buildBottomNavItem(
+          label: 'Góc Giả Thuyết',
+          icon: const Icon(Icons.theaters_outlined),
+          activeIcon: const Icon(Icons.theaters),
         ),
       ],
       currentIndex: index,
@@ -134,24 +157,4 @@ BottomNavigationBarItem _buildBottomNavItem(
       ],
     ),
   );
-}
-
-class DummyScreen extends StatelessWidget {
-  const DummyScreen({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      child: ListView.builder(
-        itemBuilder: (c, i) => ListTile(
-          title: InkWell(
-            onTap: () => context.pushNamed(Routes.anotherPage),
-            child: Text("index: $i"),
-          ),
-        ),
-        itemCount: 1000,
-      ),
-    );
-  }
 }

@@ -139,7 +139,7 @@ class LoadingWidgetState extends State<LoadingWidget>
         child: SizedBox(
           width: 54.w,
           height: 54.h,
-          child: Assets.images.loading.image(),
+          child: Image.asset(Assets.images.loading),
         ),
       ),
     );

@@ -5,7 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import '../constants/constants.dart';
 import 'error.dart';
 
-extension DioErrorMessage on DioException {
+extension DioExceptionMessage on DioException {
   BaseError get baseError {
     BaseError errorMessage = const BaseError.httpUnknownError("unknown");
     switch (type) {
